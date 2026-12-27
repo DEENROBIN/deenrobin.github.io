@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deen Islam Robin — Software Engineer &amp; Odoo ERP Architect (v12–v20)</title>
+  <meta name="description" content="Portfolio of Deen Islam Robin — Software Engineer (5+ Years), Odoo ERP Architect (v12–v20), FastAPI &amp; OWL 2 Specialist at Daffodil Software Ltd." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b18;
+      --bg-soft: #0d1428;
+      --card: rgba(17, 25, 48, 0.78);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-soft: #ffffff;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --accent: #0284c7;
+      --emerald: #059669;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.14), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      font-weight: 800; font-size: 18px; letter-spacing: -0.3px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .theme-btn {
+      border: 1px solid var(--card-border);
+      background: var(--card); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+    }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 40px; align-items: center; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: rgba(16, 185, 129, 0.12); color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3); margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 800; line-height: 1.12; letter-spacing: -0.8px; margin-bottom: 12px; }
+    .gradient-text { background: linear-gradient(120deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .typing-line {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 600;
+      color: var(--accent); min-height: 28px; margin-bottom: 16px;
+    }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 620px; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; box-shadow: 0 10px 26px rgba(99, 102, 241, 0.32); }
+    .btn-outline { border: 1px solid var(--card-border); background: var(--card); color: var(--text); }
+
+    /* Hero Stats Card */
+    .metrics-card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 20px;
+      padding: 26px; box-shadow: var(--shadow); backdrop-filter: blur(12px);
+    }
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .metric { padding: 16px; border-radius: 14px; background: color-mix(in srgb, var(--bg-soft) 70%, transparent); border: 1px solid var(--card-border); }
+    .metric-val { font-size: 26px; font-weight: 800; color: var(--accent); line-height: 1.15; }
+    .metric-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .sec-title { font-size: 26px; font-weight: 800; letter-spacing: -0.4px; }
+    .sec-sub { color: var(--muted); font-size: 14px; }
+
+    /* Filter Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--card-border);
+      background: var(--card); color: var(--muted); font-family: inherit;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Cards Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
+      padding: 22px; box-shadow: var(--shadow); transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(99, 102, 241, 0.45); }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 16px; }
+    .tl-item { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .tl-date { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); font-weight: 600; }
+
+    /* Footer */
+    footer { padding: 36px 0 56px; border-top: 1px solid var(--card-border); margin-top: 32px; color: var(--muted); font-size: 14px; text-align: center; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">DR</span>
+        <span>Deen Islam Robin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#systems">Systems</a>
+        <a href="#experience">Experience</a>
+        <a href="#repos">GitHub</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button">☀️ Light Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="status-pill"><span class="dot"></span> Software Engineer @ Daffodil Software Ltd.</div>
+        <h1>Architecting <span class="gradient-text">Enterprise ERP</span> &amp; Modern Python Systems</h1>
+        <div class="typing-line" id="typingText">Odoo ERP Architect (v12–v20)</div>
+        <p>
+          5+ years of production engineering experience designing, migrating, and scaling multi-tenant Odoo ERP platforms (v12–v20), standalone FastAPI microservices, reactive OWL 2 interfaces, biometric integrations, and automated financial ledger workflows.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/deen-islam-robin/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="btn btn-outline" href="https://github.com/DEENROBIN" target="_blank" rel="noopener">GitHub Profile</a>
+          <a class="btn btn-outline" href="mailto:robindeenislam@gmail.com">Email Me</a>
+        </div>
+      </div>
+
+      <div class="metrics-card">
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-val">5+ Yrs</div>
+            <div class="metric-lbl">Production Engineering</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">v12–v20</div>
+            <div class="metric-lbl">Odoo ERP Architecture</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">14+</div>
+            <div class="metric-lbl">Live SaaS Deployments</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val" id="ghRepoCount">8+</div>
+            <div class="metric-lbl">GitHub Repositories</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Systems -->
+    <section id="systems">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Flagship Systems &amp; Architecture</h2>
+          <p class="sec-sub">Filter by engineering domain to explore production deliverables</p>
+        </div>
+        <div class="tabs" id="filterTabs">
+          <button class="tab-btn active" data-filter="all">All</button>
+          <button class="tab-btn" data-filter="odoo">Odoo ERP (v12–v20)</button>
+          <button class="tab-btn" data-filter="fastapi">FastAPI &amp; APIs</button>
+          <button class="tab-btn" data-filter="owl">OWL 2 &amp; UI/UX</button>
+          <button class="tab-btn" data-filter="ops">Biometric &amp; Finance</button>
+        </div>
+      </div>
+
+      <div class="grid-2" id="projectGrid">
+        <article class="card" data-cat="odoo owl">
+          <h3>Eduvas School &amp; College ERP / SaaS</h3>
+          <p>End-to-end academic &amp; student lifecycle platform with dual-rail Light/Dark backend and portal themes, interactive OWL weekly routine, real-time Student Communication Hub, Guardian e-TIN reporting, and template-driven RBAC.</p>
+          <div class="tags">
+            <span class="tag">Odoo v12–v20</span><span class="tag">OWL 2</span><span class="tag">SCSS</span><span class="tag">ir.rule RBAC</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="fastapi">
+          <h3>Eduvas FastAPI Backend Service</h3>
+          <p>Standalone modular FastAPI backend featuring SQLAlchemy ORM, Alembic Layer 0–5 PostgreSQL migrations, Pydantic v2 validation, Firebase push notifications, automated PDF/XLSX generators, and end-to-end pytest suites.</p>
+          <div class="tags">
+            <span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">Docker</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="odoo ops">
+          <h3>Multi-Concern Biometric Attendance &amp; SMS</h3>
+          <p>Real-time biometric punch ingestion, timezone-aware shift/grace/holiday calculations, 2-step Manager/HR regularization workflows, SMS gateway integration, and 4 corporate QWeb PDF report suites.</p>
+          <div class="tags">
+            <span class="tag">Biometric API</span><span class="tag">QWeb PDF</span><span class="tag">RBAC</span><span class="tag">Cron Sync</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="odoo ops">
+          <h3>Accounting Ledger &amp; Reconciliation Engine</h3>
+          <p>Receivable account standardization (13301001 → 13301002), bulk migration &amp; re-reconciliation of 1,500+ invoices and payments, duplicate partner cleanup, and 100% Trial Balance integrity verification.</p>
+          <div class="tags">
+            <span class="tag">Odoo Accounting</span><span class="tag">PostgreSQL</span><span class="tag">Reconciliation</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Experience &amp; Education</h2>
+          <p class="sec-sub">5+ years building enterprise education and ERP software</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="card tl-item">
+          <div>
+            <h3>Software Engineer — Daffodil Computers Ltd / Daffodil Software Ltd.</h3>
+            <p>Architecting Odoo ERP (v12–v20) modules, FastAPI microservices, OWL 2 interfaces, accounting automation, and multi-concern SaaS deployments with stakeholder training.</p>
+          </div>
+          <div class="tl-date">Apr 2022 – Present</div>
+        </div>
+        <div class="card tl-item">
+          <div>
+            <h3>Junior Software Engineer (Internship) — Daffodil Software Ltd. &amp; DCL</h3>
+            <p>Developed Python, Django, and Odoo ERP modules, REST integrations, and institutional automation workflows.</p>
+          </div>
+          <div class="tl-date">Jan 2021 – Mar 2022</div>
+        </div>
+        <div class="card tl-item">
+          <div>
+            <h3>B.Sc. in Computing and Information Systems (CIS) — Daffodil International University</h3>
+            <p>Focused on software engineering, database systems, algorithms, and enterprise system design.</p>
+          </div>
+          <div class="tl-date">Dhaka, Bangladesh</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live GitHub Repositories -->
+    <section id="repos">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Live GitHub Repositories</h2>
+          <p class="sec-sub">Dynamically fetched from GitHub API (@DEENROBIN)</p>
+        </div>
+      </div>
+      <div class="grid-3" id="repoList">
+        <div class="card"><p>Loading live repositories from GitHub...</p></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="card">
+        <h2 class="sec-title" style="margin-bottom: 10px;">Let's Connect</h2>
+        <p style="color: var(--muted); margin-bottom: 18px;">Open to collaborating on Enterprise ERP (Odoo v12–v20), Python/FastAPI backend architecture, and scalable SaaS platforms.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:robindeenislam@gmail.com">robindeenislam@gmail.com</a>
+          <a class="btn btn-outline" href="mailto:deen16-367@diu.edu.bd">deen16-367@diu.edu.bd</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/deen-islam-robin/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-outline" href="https://github.com/DEENROBIN" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Deen Islam Robin • Dhaka, Bangladesh</div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('dr_theme') || 'dark';
+    root.setAttribute('data-theme', savedTheme);
+    toggle.textContent = savedTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    toggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('dr_theme', next);
+      toggle.textContent = next === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    });
+
+    // Typing animation
+    const roles = [
+      'Odoo ERP Architect (v12–v20)',
+      'Python & FastAPI Backend Engineer',
+      'OWL 2 & Design Systems Builder',
+      'Multi-Tenant SaaS & RBAC Specialist'
+    ];
+    let rIdx = 0, cIdx = 0, del = false;
+    const el = document.getElementById('typingText');
+    setInterval(() => {
+      const word = roles[rIdx];
+      cIdx += del ? -1 : 1;
+      el.textContent = word.slice(0, cIdx) + '|';
+      if (!del && cIdx === word.length) { del = true; }
+      else if (del && cIdx === 0) { del = false; rIdx = (rIdx + 1) % roles.length; }
+    }, 95);
+
+    // Filter tabs
+    document.getElementById('filterTabs').addEventListener('click', (e) => {
+      if (!e.target.matches('.tab-btn')) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      const f = e.target.dataset.filter;
+      document.querySelectorAll('#projectGrid .card').forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat.includes(f)) ? 'block' : 'none';
+      });
+    });
+
+    // Live GitHub API fetch
+    fetch('https://api.github.com/users/DEENROBIN/repos?per_page=12&sort=updated')
+      .then(r => r.json())
+      .then(repos => {
+        if (!Array.isArray(repos)) return;
+        const own = repos.filter(r => !r.fork).slice(0, 6);
+        document.getElementById('ghRepoCount').textContent = repos.length + '+';
+        document.getElementById('repoList').innerHTML = own.map(r => `
+          <a class="card" href="${r.html_url}" target="_blank" rel="noopener">
+            <h3>${r.name}</h3>
+            <p>${r.description || 'Engineering repository by Deen Islam Robin.'}</p>
+            <div class="tags">
+              ${r.language ? `<span class="tag">${r.language}</span>` : ''}
+              <span class="tag">★ ${r.stargazers_count}</span>
+            </div>
+          </a>
+        `).join('');
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
+
